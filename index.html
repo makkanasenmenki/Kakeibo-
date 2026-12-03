@@ -30,7 +30,7 @@
 
     body {
       margin: 0;
-      padding: calc(14px + env(safe-area-inset-top)) 12px calc(76px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -41,6 +41,14 @@
     .app {
       max-width: 480px;
       margin: 0 auto;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
     }
 
     header {
@@ -71,7 +79,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 8px 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .month-bar button {
@@ -94,6 +102,38 @@
     .month-label {
       font-size: 1.05rem;
       font-weight: 700;
+    }
+
+    .year-summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .year-summary-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .year-summary-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .year-summary-total {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
     .summary-card {
@@ -168,6 +208,124 @@
     .breakdown-empty {
       font-size: 0.76rem;
       color: var(--muted);
+    }
+
+    .calendar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .weekday-cell {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .weekday-cell.sun {
+      color: #ff7b89;
+    }
+
+    .weekday-cell.sat {
+      color: #7ab0ff;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-empty {
+      min-height: 54px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .cal-day-btn {
+      width: 100%;
+      min-height: 54px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cal-day-btn.sun .cal-day-num {
+      color: #ff7b89;
+    }
+
+    .cal-day-btn.sat .cal-day-num {
+      color: #7ab0ff;
+    }
+
+    .cal-day-btn.is-today {
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+
+    .cal-day-btn.selected {
+      background: rgba(79, 140, 255, 0.22);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .cal-day-btn.selected .cal-day-num {
+      color: #fff;
+    }
+
+    .cal-day-num {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-day-amt {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #9ec0ff;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cal-day-btn.selected .cal-day-amt {
+      color: #dbe8ff;
+    }
+
+    .cal-day-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--muted);
+      opacity: 0.35;
+      margin-bottom: 1px;
+    }
+
+    .cal-day-btn.has-expense .cal-day-dot {
+      background: var(--ok);
+      opacity: 1;
     }
 
     .section-card {
@@ -289,12 +447,28 @@
       font-family: inherit;
     }
 
+    input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
     select {
       padding: 10px 8px;
     }
 
     textarea {
-      min-height: 104px;
+      min-height: 112px;
       font-size: 15px;
       resize: vertical;
     }
@@ -457,6 +631,20 @@
       cursor: pointer;
     }
 
+    .list-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .list-toolbar-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .day-group {
       background: var(--card);
       border: 1px solid var(--border);
@@ -497,7 +685,7 @@
     .time-block-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
       padding-bottom: 6px;
       margin-bottom: 6px;
@@ -510,6 +698,13 @@
       gap: 6px;
       flex-wrap: wrap;
       min-width: 0;
+    }
+
+    .time-block-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .time-badge {
@@ -624,7 +819,7 @@
     }
 
     .export-textarea {
-      min-height: 130px;
+      min-height: 150px;
       font-size: 0.82rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -635,9 +830,47 @@
       margin-top: 6px;
     }
 
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 20, 26, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+      z-index: 90;
+    }
+
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     .toast {
       position: fixed;
-      bottom: calc(18px + env(safe-area-inset-bottom));
+      bottom: calc(74px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: var(--ok);
@@ -662,6 +895,9 @@
       color: var(--muted);
       font-size: 0.88rem;
       padding: 18px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
 
     .modal-backdrop {
@@ -702,12 +938,130 @@
       gap: 8px;
       margin-top: 12px;
     }
+
+    .block-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .block-item-row {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 8px;
+      align-items: center;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .block-item-desc {
+      font-size: 0.85rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .block-item-cat {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .block-total-box {
+      background: rgba(79, 140, 255, 0.1);
+      border: 1px solid rgba(79, 140, 255, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .block-total-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .block-total-input {
+      width: 140px;
+      padding: 8px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .dup-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dup-group-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .dup-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .dup-group-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .dup-merged-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ok);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dup-entry-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      padding: 4px 0;
+      color: var(--text);
+    }
+
+    .dup-entry-sub {
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .dup-result-preview {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #9ec0ff;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>シンプル支出メモ</h1>
+      <h1 id="pageTitle">記録</h1>
       <div class="header-actions">
         <button class="btn-mini" id="backupBtn" type="button">保存(JSON)</button>
         <button class="btn-mini" id="restoreBtn" type="button">読込</button>
@@ -715,141 +1069,246 @@
       <input id="restoreFileInput" type="file" accept="application/json,.json" style="display:none;" />
     </header>
 
-    <div class="month-bar">
-      <button id="prevMonth" type="button">◀ 前月</button>
-      <div class="month-label" id="monthLabel">2026年12月</div>
-      <button id="nextMonth" type="button">翌月 ▶</button>
-    </div>
+    <!-- 1ページ目: 記録（年間合計・月間合計・カレンダー・選択日一覧） -->
+    <section class="page active" id="page-list" aria-label="記録">
+      <div class="month-bar">
+        <button id="prevMonth" type="button">◀ 前月</button>
+        <div class="month-label" id="monthLabel"></div>
+        <button id="nextMonth" type="button">翌月 ▶</button>
+      </div>
 
-    <div class="summary-card">
-      <div class="summary-sub" id="summarySub">2026年12月の支払い合計</div>
-      <div class="summary-total" id="monthTotal">¥0</div>
-
-      <div class="breakdown-box">
+      <div class="year-summary-card">
         <div>
-          <div class="breakdown-col-title">支払い方法別</div>
-          <div class="breakdown-list" id="methodBreakdown"></div>
+          <div class="year-summary-label" id="yearSummaryLabel"></div>
+          <div class="year-summary-sub" id="yearSummarySub"></div>
         </div>
-        <div>
-          <div class="breakdown-col-title">カテゴリ別</div>
-          <div class="breakdown-list" id="categoryBreakdown"></div>
-        </div>
-      </div>
-    </div>
-
-    <form class="section-card" id="manualForm">
-      <div class="section-header has-body" id="manualHeader">
-        <div class="section-title">手入力</div>
-        <button class="collapse-btn" id="toggleManualBtn" type="button" aria-label="手入力を折りたたむ">-</button>
+        <div class="year-summary-total" id="yearTotal">¥0</div>
       </div>
 
-      <div class="collapsible-body" id="manualBody">
-        <div class="datetime-row">
+      <div class="summary-card">
+        <div class="summary-sub" id="summarySub"></div>
+        <div class="summary-total" id="monthTotal">¥0</div>
+
+        <div class="breakdown-box">
           <div>
-            <label for="dateInput">日付</label>
-            <input id="dateInput" type="date" required />
+            <div class="breakdown-col-title">支払い方法別</div>
+            <div class="breakdown-list" id="methodBreakdown"></div>
           </div>
           <div>
-            <label for="timeInput">時間</label>
-            <input id="timeInput" type="time" />
+            <div class="breakdown-col-title">カテゴリ別</div>
+            <div class="breakdown-list" id="categoryBreakdown"></div>
           </div>
         </div>
+      </div>
 
-        <div class="meta-row">
-          <div>
-            <label for="placeInput">場所</label>
-            <input id="placeInput" type="text" placeholder="例: 餃子のかっちゃん 道頓堀" />
+      <div class="calendar-card" aria-label="月間カレンダー">
+        <div class="calendar-weekdays">
+          <div class="weekday-cell sun">日</div>
+          <div class="weekday-cell">月</div>
+          <div class="weekday-cell">火</div>
+          <div class="weekday-cell">水</div>
+          <div class="weekday-cell">木</div>
+          <div class="weekday-cell">金</div>
+          <div class="weekday-cell sat">土</div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="list-toolbar">
+        <span class="list-toolbar-title" id="selectedDateTitle">選択日の記録</span>
+        <button class="btn-mini" id="mergeSameAmountMonthBtn" type="button">同じ金額を確認・統合</button>
+      </div>
+
+      <div id="listArea"></div>
+    </section>
+
+    <!-- 2ページ目: 入力ページ（手入力・一括入力） -->
+    <section class="page" id="page-input" aria-label="入力ページ">
+      <form class="section-card" id="manualForm">
+        <div class="section-header has-body" id="manualHeader">
+          <div class="section-title">手入力</div>
+          <button class="collapse-btn" id="toggleManualBtn" type="button" aria-label="手入力を折りたたむ">-</button>
+        </div>
+
+        <div class="collapsible-body" id="manualBody">
+          <div class="datetime-row">
+            <div>
+              <label for="dateInput">日付</label>
+              <input id="dateInput" type="date" required />
+            </div>
+            <div>
+              <label for="timeInput">時間</label>
+              <input id="timeInput" type="time" />
+            </div>
           </div>
-          <div>
-            <label for="methodInput">支払い方法</label>
-            <input id="methodInput" type="text" placeholder="例: 現金、au PAY" />
+
+          <div class="meta-row">
+            <div>
+              <label for="placeInput">場所</label>
+              <input id="placeInput" type="text" placeholder="場所を入力" />
+            </div>
+            <div>
+              <label for="methodInput">支払い方法</label>
+              <input id="methodInput" type="text" placeholder="現金、QR決済など" />
+            </div>
           </div>
-        </div>
 
-        <label>金額 / カテゴリ / 何に支払ったか</label>
-        <div class="entry-rows" id="entryRows"></div>
+          <label>金額 / カテゴリ / 何に支払ったか</label>
+          <div class="entry-rows" id="entryRows"></div>
 
-        <button class="btn-add-row" id="addRowBtn" type="button">＋ 行を追加</button>
+          <button class="btn-add-row" id="addRowBtn" type="button">＋ 行を追加</button>
 
-        <div class="live-calc">
-          <span class="live-calc-label">入力合計</span>
-          <span class="live-calc-value" id="liveTotal">¥0</span>
-        </div>
-
-        <button class="btn-primary" type="submit">記録する</button>
-      </div>
-    </form>
-
-    <div class="section-card">
-      <div class="section-header has-body" id="bulkHeader">
-        <div class="section-title">一括入力</div>
-        <button class="collapse-btn" id="toggleBulkBtn" type="button" aria-label="一括入力を折りたたむ">-</button>
-      </div>
-
-      <div class="collapsible-body" id="bulkBody">
-        <div class="meta-row">
-          <div>
-            <label for="bulkPlaceInput">場所（共通・任意）</label>
-            <input id="bulkPlaceInput" type="text" placeholder="例: なんばCITY" />
+          <div class="live-calc">
+            <span class="live-calc-label">入力合計</span>
+            <span class="live-calc-value" id="liveTotal">¥0</span>
           </div>
-          <div>
-            <label for="bulkMethodInput">支払い方法（共通・任意）</label>
-            <input id="bulkMethodInput" type="text" placeholder="例: au PAY、現金" />
+
+          <button class="btn-primary" type="submit">記録する</button>
+        </div>
+      </form>
+
+      <div class="section-card">
+        <div class="section-header has-body" id="bulkHeader">
+          <div class="section-title">一括入力</div>
+          <button class="collapse-btn" id="toggleBulkBtn" type="button" aria-label="一括入力を折りたたむ">-</button>
+        </div>
+
+        <div class="collapsible-body" id="bulkBody">
+          <div class="meta-row">
+            <div>
+              <label for="bulkPlaceInput">場所（共通・任意）</label>
+              <input id="bulkPlaceInput" type="text" placeholder="共通の場所（任意）" />
+            </div>
+            <div>
+              <label for="bulkMethodInput">支払い方法（共通・任意）</label>
+              <input id="bulkMethodInput" type="text" placeholder="共通の支払方法（任意）" />
+            </div>
           </div>
+          <div class="field">
+            <label for="bulkInput">明細データを貼り付け</label>
+            <textarea
+              id="bulkInput"
+              placeholder="日付 時間 | 場所 | 支払方法 | カテゴリ | 金額円 | 品名"
+            ></textarea>
+            <div class="help-text">※1行1明細のパイプ区切り（日付 時間 | 場所 | 支払方法 | カテゴリ | 金額円 | 品名）に対応しています。</div>
+          </div>
+          <label class="checkbox-label">
+            <input id="mergeSameAmountBulkCheck" type="checkbox" checked />
+            <span>同じ日付・同じ金額の重複を確認して統合する</span>
+          </label>
+          <button class="btn-secondary" id="bulkAddBtn" type="button">まとめて記録する</button>
         </div>
-        <div class="field">
-          <label for="bulkInput">レシート写真やメール履歴をGeminiで出力したデータを貼り付け</label>
-          <textarea
-            id="bulkInput"
-            placeholder="例:&#10;2026-11-23 09:48 | ロッカー | QR決済 | 交通費 | 500円 | 荷物預かり・ロッカー利用料&#10;2026-11-22 | ヤマト運輸 | - | 交通費 | 2330円 | 宅急便運賃"
-          ></textarea>
-          <div class="help-text">※1行1明細のパイプ区切り（日付 時間 | 場所 | 支払方法 | カテゴリ | 金額円 | 品名）に対応しています。</div>
+      </div>
+    </section>
+
+    <!-- 3ページ目: 設定 -->
+    <section class="page" id="page-manage" aria-label="設定">
+      <div class="section-card">
+        <div class="export-header">
+          <div class="section-title" style="margin:0;">集計・渡し用テキスト</div>
+          <button class="btn-mini" id="copyBtn" type="button">コピー</button>
         </div>
-        <button class="btn-secondary" id="bulkAddBtn" type="button">まとめて記録する</button>
-      </div>
-    </div>
-
-    <div class="section-card">
-      <div class="section-header" id="categoryHeader">
-        <div class="section-title">カテゴリ管理</div>
-        <button class="collapse-btn" id="toggleCategoryBtn" type="button" aria-label="カテゴリ管理を開く">+</button>
+        <textarea class="export-textarea" id="exportText" readonly></textarea>
       </div>
 
-      <div class="collapsible-body collapsed" id="categoryBody">
-        <div class="cat-add-row">
-          <input id="newCategoryInput" type="text" placeholder="新しいカテゴリ名（例: 趣味・娯楽）" />
-          <button class="btn-mini-accent" id="addCategoryBtn" type="button">追加</button>
+      <div class="section-card">
+        <div class="section-header has-body" id="categoryHeader">
+          <div class="section-title">カテゴリ管理</div>
+          <button class="collapse-btn" id="toggleCategoryBtn" type="button" aria-label="カテゴリ管理を折りたたむ">-</button>
         </div>
-        <div class="cat-manage-list" id="categoryManageList"></div>
-      </div>
-    </div>
 
-    <div id="listArea"></div>
-
-    <div class="section-card">
-      <div class="export-header">
-        <div class="section-title" style="margin:0;">Gemini渡し用テキスト</div>
-        <button class="btn-mini" id="copyBtn" type="button">コピー</button>
-      </div>
-      <textarea class="export-textarea" id="exportText" readonly></textarea>
-    </div>
-
-    <div class="section-card">
-      <div class="section-header" id="resetHeader">
-        <div class="section-title">データ削除・リセット</div>
-        <button class="collapse-btn" id="toggleResetBtn" type="button" aria-label="データ削除・リセットを開く">+</button>
-      </div>
-
-      <div class="collapsible-body collapsed" id="resetBody">
-        <div class="reset-actions">
-          <button class="btn-danger-outline" id="resetMonthBtn" type="button">表示中の月のデータを削除</button>
-          <button class="btn-danger-solid" id="resetAllBtn" type="button">すべての記録を完全に消去</button>
+        <div class="collapsible-body" id="categoryBody">
+          <div class="cat-add-row">
+            <input id="newCategoryInput" type="text" placeholder="新しいカテゴリ名" />
+            <button class="btn-mini-accent" id="addCategoryBtn" type="button">追加</button>
+          </div>
+          <div class="cat-manage-list" id="categoryManageList"></div>
         </div>
-        <div class="help-text">※削除前に確認画面が表示されます。必要な場合は先に右上の「保存(JSON)」でバックアップしてください。</div>
       </div>
-    </div>
+
+      <div class="section-card">
+        <div class="section-header has-body" id="resetHeader">
+          <div class="section-title">データ削除・リセット</div>
+          <button class="collapse-btn" id="toggleResetBtn" type="button" aria-label="データ削除・リセットを折りたたむ">-</button>
+        </div>
+
+        <div class="collapsible-body" id="resetBody">
+          <div class="reset-actions">
+            <button class="btn-danger-outline" id="resetMonthBtn" type="button">表示中の月のデータを削除</button>
+            <button class="btn-danger-solid" id="resetAllBtn" type="button">すべての記録を完全に消去</button>
+          </div>
+          <div class="help-text">※削除前に確認画面が表示されます。必要な場合は先に右上の「保存(JSON)」でバックアップしてください。</div>
+        </div>
+      </div>
+    </section>
   </div>
 
+  <!-- 下部ページ切り替えバー -->
+  <nav class="bottom-nav" aria-label="ページ切り替え">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-page="list" type="button">記録</button>
+      <button class="nav-btn" data-page="input" type="button">入力</button>
+      <button class="nav-btn" data-page="manage" type="button">設定</button>
+    </div>
+  </nav>
+
+  <!-- 重複確認モーダル -->
+  <div class="modal-backdrop" id="dupConfirmModal" role="dialog" aria-modal="true" aria-labelledby="dupConfirmModalTitle">
+    <form class="modal-card" id="dupConfirmForm">
+      <h2 class="modal-title" id="dupConfirmModalTitle">重複している明細の確認</h2>
+      <div class="help-text" id="dupConfirmDesc" style="margin-top:0; margin-bottom:10px;"></div>
+      <div class="dup-group-list" id="dupGroupList"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelDupConfirmBtn" type="button">キャンセル</button>
+        <button class="btn-primary" id="applyDupConfirmBtn" type="submit">統合する</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 一区切りブロックまとめて編集モーダル -->
+  <div class="modal-backdrop" id="blockEditModal" role="dialog" aria-modal="true" aria-labelledby="blockEditModalTitle">
+    <form class="modal-card" id="blockEditForm">
+      <h2 class="modal-title" id="blockEditModalTitle">この区切りをまとめて編集</h2>
+      <div class="datetime-row">
+        <div>
+          <label for="blockEditDate">日付（共通）</label>
+          <input id="blockEditDate" type="date" required />
+        </div>
+        <div>
+          <label for="blockEditTime">時間（共通）</label>
+          <input id="blockEditTime" type="time" />
+        </div>
+      </div>
+      <div class="meta-row">
+        <div>
+          <label for="blockEditPlace">場所（共通）</label>
+          <input id="blockEditPlace" type="text" />
+        </div>
+        <div>
+          <label for="blockEditMethod">支払い方法（共通）</label>
+          <input id="blockEditMethod" type="text" />
+        </div>
+      </div>
+
+      <div class="block-total-box">
+        <div class="block-total-top">
+          <label for="blockTargetTotal" style="margin:0; font-size:0.84rem; font-weight:700; color:var(--text);">この区切りの合計金額</label>
+          <input id="blockTargetTotal" class="block-total-input" type="number" inputmode="numeric" min="1" step="1" />
+        </div>
+        <div class="help-text" style="margin:0;">※合計金額を変更すると、先頭明細に差額が反映されます（各明細を個別に直したい場合は下の金額を変更してください）。</div>
+      </div>
+
+      <label>この区切りの明細ごとの金額</label>
+      <div class="block-item-list" id="blockItemList"></div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelBlockEditBtn" type="button">キャンセル</button>
+        <button class="btn-primary" type="submit">まとめて保存</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 単体記録編集モーダル -->
   <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
     <form class="modal-card" id="editForm">
       <h2 class="modal-title" id="editModalTitle">記録を編集</h2>
@@ -894,6 +1353,7 @@
     </form>
   </div>
 
+  <!-- カテゴリ名編集モーダル -->
   <div class="modal-backdrop" id="catEditModal" role="dialog" aria-modal="true" aria-labelledby="catEditModalTitle">
     <form class="modal-card" id="catEditForm">
       <h2 class="modal-title" id="catEditModalTitle">カテゴリ名を編集</h2>
@@ -944,17 +1404,41 @@
       "その他"
     ];
 
+    const PAGE_TITLES = {
+      list: "記録",
+      input: "支出入力",
+      manage: "設定"
+    };
+
     let categories = loadCategories();
     let expenses = loadExpenses();
     let currentMonth = getInitialMonth();
+    let selectedDate = getInitialSelectedDate(currentMonth);
+    let currentPage = "list";
     let editingId = null;
     let editingCategoryOldName = null;
+    let editingBlockIds = [];
+    let timeBlocksRegistry = new Map();
+    let pendingDupContext = null;
+
+    const pageTitleEl = document.getElementById("pageTitle");
+    const pageEls = {
+      list: document.getElementById("page-list"),
+      input: document.getElementById("page-input"),
+      manage: document.getElementById("page-manage")
+    };
+    const navBtns = Array.from(document.querySelectorAll(".nav-btn"));
 
     const monthLabel = document.getElementById("monthLabel");
     const summarySub = document.getElementById("summarySub");
     const monthTotalEl = document.getElementById("monthTotal");
+    const yearSummaryLabel = document.getElementById("yearSummaryLabel");
+    const yearSummarySub = document.getElementById("yearSummarySub");
+    const yearTotalEl = document.getElementById("yearTotal");
     const methodBreakdownEl = document.getElementById("methodBreakdown");
     const categoryBreakdownEl = document.getElementById("categoryBreakdown");
+    const calendarGridEl = document.getElementById("calendarGrid");
+    const selectedDateTitleEl = document.getElementById("selectedDateTitle");
 
     const manualHeader = document.getElementById("manualHeader");
     const toggleManualBtn = document.getElementById("toggleManualBtn");
@@ -963,6 +1447,7 @@
     const bulkHeader = document.getElementById("bulkHeader");
     const toggleBulkBtn = document.getElementById("toggleBulkBtn");
     const bulkBody = document.getElementById("bulkBody");
+    const mergeSameAmountBulkCheck = document.getElementById("mergeSameAmountBulkCheck");
 
     const categoryHeader = document.getElementById("categoryHeader");
     const toggleCategoryBtn = document.getElementById("toggleCategoryBtn");
@@ -970,6 +1455,8 @@
     const newCategoryInput = document.getElementById("newCategoryInput");
     const addCategoryBtn = document.getElementById("addCategoryBtn");
     const categoryManageList = document.getElementById("categoryManageList");
+
+    const mergeSameAmountMonthBtn = document.getElementById("mergeSameAmountMonthBtn");
 
     const resetHeader = document.getElementById("resetHeader");
     const toggleResetBtn = document.getElementById("toggleResetBtn");
@@ -1001,6 +1488,23 @@
     const restoreFileInput = document.getElementById("restoreFileInput");
     const toast = document.getElementById("toast");
 
+    const dupConfirmModal = document.getElementById("dupConfirmModal");
+    const dupConfirmForm = document.getElementById("dupConfirmForm");
+    const dupConfirmDesc = document.getElementById("dupConfirmDesc");
+    const dupGroupList = document.getElementById("dupGroupList");
+    const cancelDupConfirmBtn = document.getElementById("cancelDupConfirmBtn");
+    const applyDupConfirmBtn = document.getElementById("applyDupConfirmBtn");
+
+    const blockEditModal = document.getElementById("blockEditModal");
+    const blockEditForm = document.getElementById("blockEditForm");
+    const blockEditDate = document.getElementById("blockEditDate");
+    const blockEditTime = document.getElementById("blockEditTime");
+    const blockEditPlace = document.getElementById("blockEditPlace");
+    const blockEditMethod = document.getElementById("blockEditMethod");
+    const blockTargetTotal = document.getElementById("blockTargetTotal");
+    const blockItemList = document.getElementById("blockItemList");
+    const cancelBlockEditBtn = document.getElementById("cancelBlockEditBtn");
+
     const editModal = document.getElementById("editModal");
     const editForm = document.getElementById("editForm");
     const editDate = document.getElementById("editDate");
@@ -1019,6 +1523,64 @@
 
     dateInput.value = getTodayStr();
     timeInput.value = getNowTimeStr();
+
+    function getInitialSelectedDate(ym) {
+      const today = getTodayStr();
+      if (today.startsWith(`${ym}-`)) return today;
+      const monthDates = expenses
+        .filter((item) => item.date.startsWith(`${ym}-`))
+        .map((item) => item.date)
+        .sort();
+      if (monthDates.length > 0) return monthDates[0];
+      return `${ym}-01`;
+    }
+
+    function ensureSelectedDateInMonth(ym, preferredDate) {
+      if (preferredDate && preferredDate.startsWith(`${ym}-`)) {
+        return preferredDate;
+      }
+      return getInitialSelectedDate(ym);
+    }
+
+    function formatDateJpWithWeekday(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || "";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      const wdays = ["日", "月", "火", "水", "木", "金", "土"];
+      return `${m}月${d}日（${wdays[dt.getDay()]}）`;
+    }
+
+    function formatCompactAmount(amt) {
+      const n = Number(amt || 0);
+      if (n <= 0) return "";
+      if (n >= 100000) {
+        return `${Math.round(n / 1000)}k`;
+      }
+      return `¥${n.toLocaleString("ja-JP")}`;
+    }
+
+    function switchPage(pageKey) {
+      if (!pageEls[pageKey]) return;
+      currentPage = pageKey;
+      pageTitleEl.textContent = PAGE_TITLES[pageKey] || "シンプル支出メモ";
+
+      Object.entries(pageEls).forEach(([key, el]) => {
+        el.classList.toggle("active", key === pageKey);
+      });
+
+      navBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-page") === pageKey);
+      });
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    navBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetPage = btn.getAttribute("data-page");
+        switchPage(targetPage);
+      });
+    });
 
     function setupCollapse(headerEl, btnEl, bodyEl) {
       btnEl.addEventListener("click", () => {
@@ -1399,7 +1961,6 @@
       return s;
     }
 
-    // 1行1明細の6列パイプ区切り形式を優先しつつ、従来形式にも対応するパーサー
     function parseBulkText(text, fallbackDate, fallbackTime, fallbackPlace, fallbackMethod) {
       const normalizedAll = toHalfWidthDigits(text || "").replace(/\r\n?/g, "\n");
       const lines = normalizedAll
@@ -1420,7 +1981,6 @@
         if (line.includes("|") || line.includes("｜")) {
           const rawParts = line.split(/[|｜]/).map((s) => s.trim());
 
-          // 形式: YYYY-MM-DD HH:MM | 場所 | 支払方法 | カテゴリ | 金額円 | 品名
           if (rawParts.length >= 6) {
             const dtPart = rawParts[0];
             const dtMatch = dtPart.match(
@@ -1453,7 +2013,6 @@
             }
           }
 
-          // 5列形式: YYYY-MM-DD HH:MM | 支払方法 | カテゴリ | 金額円 | 品名
           if (rawParts.length === 5) {
             const dtPart = rawParts[0];
             const dtMatch = dtPart.match(
@@ -1487,7 +2046,6 @@
           }
         }
 
-        // フォールバック: 簡易行パース（日付 時間 金額円 品名 など）
         let date = fallbackDate;
         let time = fallbackTime;
         let rest = line;
@@ -1533,6 +2091,176 @@
 
       return results;
     }
+
+    function findSameAmountDuplicateGroups(items) {
+      const buckets = new Map();
+      const order = [];
+
+      items.forEach((item, idx) => {
+        const key = `${item.date}__${Number(item.amount)}`;
+        if (!buckets.has(key)) {
+          buckets.set(key, {
+            key,
+            date: item.date,
+            unitAmount: Number(item.amount),
+            entries: []
+          });
+          order.push(key);
+        }
+        buckets.get(key).entries.push({ item, index: idx });
+      });
+
+      return order
+        .map((k) => buckets.get(k))
+        .filter((g) => g.entries.length >= 2)
+        .map((g, gIdx) => {
+          const mergedAmount = g.entries.reduce((s, e) => s + Number(e.item.amount), 0);
+          const descs = [];
+          for (const e of g.entries) {
+            const d = (e.item.desc || "支出").trim();
+            if (d && !descs.includes(d)) descs.push(d);
+          }
+          const first = g.entries[0].item;
+          const mergedItem = {
+            ...first,
+            amount: mergedAmount,
+            desc: descs.join(" / "),
+            time: first.time || g.entries.find((e) => e.item.time)?.item.time || "",
+            place: first.place || g.entries.find((e) => e.item.place)?.item.place || "",
+            method: first.method || g.entries.find((e) => e.item.method)?.item.method || ""
+          };
+          return {
+            groupId: `dup_g_${gIdx}`,
+            date: g.date,
+            unitAmount: g.unitAmount,
+            mergedAmount,
+            entries: g.entries,
+            mergedItem
+          };
+        });
+    }
+
+    function openDupConfirmModal(context) {
+      pendingDupContext = context;
+      dupConfirmDesc.textContent = context.description;
+      applyDupConfirmBtn.textContent = context.submitLabel || "統合する";
+
+      dupGroupList.innerHTML = context.groups
+        .map(
+          (grp) => `
+          <div class="dup-group-card">
+            <div class="dup-group-head">
+              <label class="dup-group-check">
+                <input type="checkbox" class="dup-group-checkbox" data-group-id="${escapeHtml(grp.groupId)}" checked />
+                <span>${escapeHtml(grp.date)} / ${formatYen(grp.unitAmount)}（${grp.entries.length}件重複）</span>
+              </label>
+              <span class="dup-merged-badge">統合後: ${formatYen(grp.mergedAmount)}</span>
+            </div>
+            ${grp.entries
+              .map(
+                ({ item }) => `
+                <div class="dup-entry-line">
+                  <span>・${escapeHtml(item.desc || "支出")} <span class="dup-entry-sub">(${escapeHtml(item.place || "場所未指定")}${item.time ? ` ${escapeHtml(item.time)}` : ""})</span></span>
+                  <strong>${formatYen(item.amount)}</strong>
+                </div>
+              `
+              )
+              .join("")}
+            <div class="dup-result-preview">
+              統合後の品名: ${escapeHtml(grp.mergedItem.desc)}（${formatYen(grp.mergedAmount)}）
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      dupConfirmModal.classList.add("open");
+    }
+
+    function closeDupConfirmModal() {
+      pendingDupContext = null;
+      dupConfirmModal.classList.remove("open");
+    }
+
+    cancelDupConfirmBtn.addEventListener("click", closeDupConfirmModal);
+
+    dupConfirmModal.addEventListener("click", (e) => {
+      if (e.target === dupConfirmModal) closeDupConfirmModal();
+    });
+
+    dupConfirmForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!pendingDupContext) return;
+
+      const selectedGroupIds = new Set(
+        Array.from(dupGroupList.querySelectorAll(".dup-group-checkbox:checked")).map((el) =>
+          el.getAttribute("data-group-id")
+        )
+      );
+
+      const ctx = pendingDupContext;
+      closeDupConfirmModal();
+      ctx.onConfirm(selectedGroupIds);
+    });
+
+    mergeSameAmountMonthBtn.addEventListener("click", () => {
+      const monthLabelText = formatMonthJp(currentMonth);
+      const targetItems = [...expenses]
+        .filter((item) => item.date.startsWith(currentMonth))
+        .sort((a, b) => a.createdAt - b.createdAt);
+
+      if (targetItems.length < 2) {
+        showToast(`${monthLabelText}に統合できる明細はありません`);
+        return;
+      }
+
+      const groups = findSameAmountDuplicateGroups(targetItems);
+      if (groups.length === 0) {
+        showToast("同じ日付・同じ金額の重複はありませんでした");
+        return;
+      }
+
+      openDupConfirmModal({
+        description: `${monthLabelText}の記録から、同じ日付・同じ金額の重複候補（${groups.length}組）が見つかりました。統合する組を選んで「統合する」を押してください。`,
+        submitLabel: "統合する",
+        groups,
+        onConfirm: (selectedGroupIds) => {
+          if (selectedGroupIds.size === 0) {
+            showToast("統合する組が選択されていません");
+            return;
+          }
+
+          const consumedIndices = new Set();
+          const replacementsByFirstIndex = new Map();
+          let mergedGroupCount = 0;
+
+          for (const grp of groups) {
+            if (!selectedGroupIds.has(grp.groupId)) continue;
+            mergedGroupCount += 1;
+            const firstIdx = grp.entries[0].index;
+            replacementsByFirstIndex.set(firstIdx, grp.mergedItem);
+            for (const e of grp.entries) {
+              consumedIndices.add(e.index);
+            }
+          }
+
+          const nextTargetItems = [];
+          targetItems.forEach((item, idx) => {
+            if (replacementsByFirstIndex.has(idx)) {
+              nextTargetItems.push(replacementsByFirstIndex.get(idx));
+            } else if (!consumedIndices.has(idx)) {
+              nextTargetItems.push(item);
+            }
+          });
+
+          const otherItems = expenses.filter((item) => !item.date.startsWith(currentMonth));
+          expenses = [...otherItems, ...nextTargetItems];
+          saveExpenses();
+          render();
+          showToast(`${mergedGroupCount}組の重複を統合しました`);
+        }
+      });
+    });
 
     function loadExpenses() {
       try {
@@ -1616,9 +2344,170 @@
       }
     }
 
+    window.selectCalendarDate = function (dateStr) {
+      if (!dateStr || !dateStr.startsWith(`${currentMonth}-`)) return;
+      selectedDate = dateStr;
+      render();
+    };
+
+    function renderCalendar(monthly, dailyTotalsMap) {
+      const [yStr, mStr] = currentMonth.split("-");
+      const year = Number(yStr);
+      const monthIndex = Number(mStr) - 1;
+      const firstWeekday = new Date(year, monthIndex, 1).getDay();
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      const cells = [];
+      for (let i = 0; i < firstWeekday; i += 1) {
+        cells.push(`<div class="cal-empty" aria-hidden="true"></div>`);
+      }
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const dateStr = `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const weekday = (firstWeekday + day - 1) % 7;
+        const dayAmt = Number(dailyTotalsMap.get(dateStr) || 0);
+        const hasExpense = dayAmt > 0;
+        const isSelected = dateStr === selectedDate;
+        const isToday = dateStr === todayStr;
+
+        const classes = ["cal-day-btn"];
+        if (weekday === 0) classes.push("sun");
+        if (weekday === 6) classes.push("sat");
+        if (hasExpense) classes.push("has-expense");
+        if (isSelected) classes.push("selected");
+        if (isToday) classes.push("is-today");
+
+        cells.push(`
+          <button
+            type="button"
+            class="${classes.join(" ")}"
+            onclick="selectCalendarDate('${escapeJsSingle(dateStr)}')"
+            aria-pressed="${isSelected ? "true" : "false"}"
+            aria-label="${dateStr} ${hasExpense ? formatYen(dayAmt) : "記録なし"}"
+          >
+            <span class="cal-day-num">${day}</span>
+            <span class="cal-day-amt">${hasExpense ? escapeHtml(formatCompactAmount(dayAmt)) : ""}</span>
+            <span class="cal-day-dot"></span>
+          </button>
+        `);
+      }
+
+      calendarGridEl.innerHTML = cells.join("");
+    }
+
+    function renderSelectedDateList(monthly) {
+      selectedDate = ensureSelectedDateInMonth(currentMonth, selectedDate);
+      const dayItems = monthly
+        .filter((item) => item.date === selectedDate)
+        .sort((a, b) => {
+          const ta = a.time || "";
+          const tb = b.time || "";
+          if (ta !== tb) return tb.localeCompare(ta);
+          return a.createdAt - b.createdAt;
+        });
+
+      const daySum = dayItems.reduce((s, x) => s + Number(x.amount), 0);
+      selectedDateTitleEl.textContent = `${formatDateJpWithWeekday(selectedDate)} の支払い（${formatYen(daySum)}）`;
+
+      if (dayItems.length === 0) {
+        listArea.innerHTML = `<div class="empty">${escapeHtml(formatDateJpWithWeekday(selectedDate))} の記録はありません。</div>`;
+        return;
+      }
+
+      const timeGroupMap = new Map();
+      for (const item of dayItems) {
+        const tKey = item.time || "時間なし";
+        const pKey = item.place || "";
+        const mKey = item.method || "";
+        const groupKey = `${tKey}__${pKey}__${mKey}`;
+        if (!timeGroupMap.has(groupKey)) {
+          timeGroupMap.set(groupKey, {
+            date: item.date,
+            time: item.time || "",
+            place: item.place || "",
+            method: item.method || "",
+            items: []
+          });
+        }
+        timeGroupMap.get(groupKey).items.push(item);
+      }
+
+      let blockIndex = 0;
+      const timeBlocksHtml = Array.from(timeGroupMap.values())
+        .map((tg) => {
+          blockIndex += 1;
+          const blockId = `blk_${tg.date}_${blockIndex}`;
+          timeBlocksRegistry.set(blockId, {
+            date: tg.date,
+            time: tg.time,
+            place: tg.place,
+            method: tg.method,
+            ids: tg.items.map((x) => x.id)
+          });
+
+          const subSum = tg.items.reduce((s, x) => s + Number(x.amount), 0);
+          const rowsHtml = tg.items
+            .map(
+              (item) => `
+              <div class="item">
+                <div class="item-left">
+                  <span class="cat-badge">${escapeHtml(normalizeCategory(item.category))}</span>
+                  <span class="item-title">${escapeHtml(item.desc)}</span>
+                </div>
+                <div class="item-right">
+                  <span class="item-amount">${formatYen(item.amount)}</span>
+                  <button class="btn-edit" type="button" onclick="openEditModal('${escapeJsSingle(item.id)}')">編集</button>
+                  <button class="btn-del" type="button" onclick="deleteExpense('${escapeJsSingle(item.id)}')">削除</button>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+
+          return `
+            <div class="time-block">
+              <div class="time-block-header">
+                <div class="time-block-meta">
+                  <span class="time-badge">${tg.time ? escapeHtml(tg.time) : "時間未指定"}</span>
+                  ${tg.place ? `<span class="place-label">${escapeHtml(tg.place)}</span>` : ""}
+                  ${tg.method ? `<span class="method-badge">${escapeHtml(tg.method)}</span>` : ""}
+                </div>
+                <div class="time-block-right">
+                  <span class="time-subtotal">合計: ${formatYen(subSum)}</span>
+                  <button class="btn-edit" type="button" onclick="openBlockEditModal('${escapeJsSingle(blockId)}')">一括編集</button>
+                </div>
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      listArea.innerHTML = `
+        <div class="day-group">
+          <div class="day-header">
+            <span>${escapeHtml(selectedDate)}</span>
+            <span class="day-total">日計: ${formatYen(daySum)}</span>
+          </div>
+          ${timeBlocksHtml}
+        </div>
+      `;
+    }
+
     function render() {
       monthLabel.textContent = formatMonthJp(currentMonth);
       summarySub.textContent = `${formatMonthJp(currentMonth)}の支払い合計`;
+      timeBlocksRegistry = new Map();
+
+      const currentYear = currentMonth.slice(0, 4);
+      yearSummaryLabel.textContent = `${currentYear}年の年間合計`;
+      yearSummarySub.textContent = `${currentYear}-01〜${currentYear}-12の支払い合計`;
+
+      const yearlySum = expenses
+        .filter((item) => item.date.startsWith(`${currentYear}-`))
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+      yearTotalEl.textContent = formatYen(yearlySum);
 
       const monthly = expenses
         .filter((item) => item.date.startsWith(currentMonth))
@@ -1636,85 +2525,13 @@
       monthTotalEl.textContent = formatYen(monthSum);
       renderBreakdown(monthly);
 
-      if (monthly.length === 0) {
-        listArea.innerHTML = `<div class="empty">この月の記録はまだありません。</div>`;
-      } else {
-        const dayMap = new Map();
-        for (const item of monthly) {
-          if (!dayMap.has(item.date)) dayMap.set(item.date, []);
-          dayMap.get(item.date).push(item);
-        }
-
-        listArea.innerHTML = Array.from(dayMap.entries())
-          .map(([date, dayItems]) => {
-            const daySum = dayItems.reduce((s, x) => s + Number(x.amount), 0);
-
-            const timeGroupMap = new Map();
-            for (const item of dayItems) {
-              const tKey = item.time || "時間なし";
-              const pKey = item.place || "";
-              const mKey = item.method || "";
-              const groupKey = `${tKey}__${pKey}__${mKey}`;
-              if (!timeGroupMap.has(groupKey)) {
-                timeGroupMap.set(groupKey, {
-                  time: item.time || "",
-                  place: item.place || "",
-                  method: item.method || "",
-                  items: []
-                });
-              }
-              timeGroupMap.get(groupKey).items.push(item);
-            }
-
-            const timeBlocksHtml = Array.from(timeGroupMap.values())
-              .map((tg) => {
-                const subSum = tg.items.reduce((s, x) => s + Number(x.amount), 0);
-                const rowsHtml = tg.items
-                  .map(
-                    (item) => `
-                    <div class="item">
-                      <div class="item-left">
-                        <span class="cat-badge">${escapeHtml(normalizeCategory(item.category))}</span>
-                        <span class="item-title">${escapeHtml(item.desc)}</span>
-                      </div>
-                      <div class="item-right">
-                        <span class="item-amount">${formatYen(item.amount)}</span>
-                        <button class="btn-edit" type="button" onclick="openEditModal('${escapeJsSingle(item.id)}')">編集</button>
-                        <button class="btn-del" type="button" onclick="deleteExpense('${escapeJsSingle(item.id)}')">削除</button>
-                      </div>
-                    </div>
-                  `
-                  )
-                  .join("");
-
-                return `
-                  <div class="time-block">
-                    <div class="time-block-header">
-                      <div class="time-block-meta">
-                        <span class="time-badge">${tg.time ? escapeHtml(tg.time) : "時間未指定"}</span>
-                        ${tg.place ? `<span class="place-label">${escapeHtml(tg.place)}</span>` : ""}
-                        ${tg.method ? `<span class="method-badge">${escapeHtml(tg.method)}</span>` : ""}
-                      </div>
-                      <span class="time-subtotal">小計: ${formatYen(subSum)}</span>
-                    </div>
-                    ${rowsHtml}
-                  </div>
-                `;
-              })
-              .join("");
-
-            return `
-              <div class="day-group">
-                <div class="day-header">
-                  <span>${date}</span>
-                  <span class="day-total">日計: ${formatYen(daySum)}</span>
-                </div>
-                ${timeBlocksHtml}
-              </div>
-            `;
-          })
-          .join("");
+      const dailyTotalsMap = new Map();
+      for (const item of monthly) {
+        dailyTotalsMap.set(item.date, (dailyTotalsMap.get(item.date) || 0) + Number(item.amount));
       }
+
+      renderCalendar(monthly, dailyTotalsMap);
+      renderSelectedDateList(monthly);
 
       const lines = [
         `【${formatMonthJp(currentMonth)} 支出データ】`,
@@ -1745,6 +2562,121 @@
         .replaceAll("\\", "\\\\")
         .replaceAll("'", "\\'");
     }
+
+    window.openBlockEditModal = function (blockId) {
+      const blk = timeBlocksRegistry.get(blockId);
+      if (!blk) return;
+      const blockItems = expenses.filter((item) => blk.ids.includes(item.id));
+      if (blockItems.length === 0) return;
+
+      editingBlockIds = blockItems.map((x) => x.id);
+      blockEditDate.value = blk.date || getTodayStr();
+      blockEditTime.value = blk.time || "";
+      blockEditPlace.value = blk.place || "";
+      blockEditMethod.value = blk.method || "";
+
+      const currentSum = blockItems.reduce((sum, x) => sum + Number(x.amount), 0);
+      blockTargetTotal.value = currentSum;
+
+      blockItemList.innerHTML = blockItems
+        .map(
+          (item) => `
+          <div class="block-item-row" data-item-id="${escapeHtml(item.id)}">
+            <div>
+              <div class="block-item-desc">${escapeHtml(item.desc)}</div>
+              <div class="block-item-cat">${escapeHtml(normalizeCategory(item.category))}</div>
+            </div>
+            <input
+              type="number"
+              inputmode="numeric"
+              min="0"
+              step="1"
+              class="block-row-amount"
+              value="${Number(item.amount)}"
+              aria-label="${escapeHtml(item.desc)}の金額"
+            />
+          </div>
+        `
+        )
+        .join("");
+
+      blockItemList.querySelectorAll(".block-row-amount").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const sum = Array.from(blockItemList.querySelectorAll(".block-row-amount")).reduce(
+            (acc, el) => acc + Math.max(0, Number(el.value) || 0),
+            0
+          );
+          blockTargetTotal.value = sum;
+        });
+      });
+
+      blockEditModal.classList.add("open");
+    };
+
+    function closeBlockEditModal() {
+      editingBlockIds = [];
+      blockEditModal.classList.remove("open");
+    }
+
+    cancelBlockEditBtn.addEventListener("click", closeBlockEditModal);
+
+    blockEditModal.addEventListener("click", (e) => {
+      if (e.target === blockEditModal) closeBlockEditModal();
+    });
+
+    blockEditForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (editingBlockIds.length === 0) return;
+
+      const nextDate = blockEditDate.value || getTodayStr();
+      const nextTime = normalizeTimeStr(blockEditTime.value, "");
+      const nextPlace = blockEditPlace.value.trim();
+      const nextMethod = blockEditMethod.value.trim();
+
+      const rowInputs = Array.from(blockItemList.querySelectorAll(".block-item-row"));
+      const individualAmounts = rowInputs.map((rowEl) => ({
+        id: rowEl.getAttribute("data-item-id"),
+        amount: Math.max(0, Number(rowEl.querySelector(".block-row-amount").value) || 0)
+      }));
+
+      const rawIndividualSum = individualAmounts.reduce((s, x) => s + x.amount, 0);
+      const targetTotal = Math.max(0, Number(blockTargetTotal.value) || 0);
+
+      const adjustedAmounts = individualAmounts.map((x) => ({ ...x }));
+      if (
+        rawIndividualSum ===
+        expenses
+          .filter((x) => editingBlockIds.includes(x.id))
+          .reduce((s, y) => s + Number(y.amount), 0)
+      ) {
+        const prevSum = rawIndividualSum;
+        if (targetTotal !== prevSum && adjustedAmounts.length > 0) {
+          const diff = targetTotal - prevSum;
+          adjustedAmounts[0].amount = Math.max(0, adjustedAmounts[0].amount + diff);
+        }
+      }
+
+      const amountMap = new Map(adjustedAmounts.map((x) => [x.id, x.amount]));
+
+      expenses = expenses.map((item) => {
+        if (!editingBlockIds.includes(item.id)) return item;
+        return {
+          ...item,
+          date: nextDate,
+          time: nextTime,
+          place: nextPlace,
+          method: nextMethod,
+          amount: amountMap.has(item.id) ? amountMap.get(item.id) : item.amount
+        };
+      });
+
+      saveExpenses();
+      currentMonth = nextDate.slice(0, 7);
+      selectedDate = nextDate;
+      render();
+      closeBlockEditModal();
+      showToast("この区切りをまとめて更新しました");
+    });
 
     window.openEditModal = function (id) {
       const target = expenses.find((item) => item.id === id);
@@ -1794,6 +2726,7 @@
         };
         saveExpenses();
         currentMonth = expenses[idx].date.slice(0, 7);
+        selectedDate = expenses[idx].date;
         render();
         showToast("記録を更新しました");
       }
@@ -1856,10 +2789,36 @@
 
       saveExpenses();
       currentMonth = date.slice(0, 7);
+      selectedDate = date;
       resetEntryRows();
       render();
       showToast(`${validItems.length}件を記録しました`);
     });
+
+    function commitBulkItems(itemsToSave) {
+      const baseTime = Date.now();
+      itemsToSave.forEach((row, idx) => {
+        expenses.push({
+          id: `${baseTime}-b-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+          date: row.date,
+          time: row.time || "",
+          place: row.place || "",
+          method: row.method || "",
+          category: normalizeCategory(row.category),
+          amount: row.amount,
+          desc: row.desc,
+          createdAt: baseTime + idx
+        });
+      });
+
+      saveExpenses();
+      const lastDate = itemsToSave[itemsToSave.length - 1].date;
+      currentMonth = lastDate.slice(0, 7);
+      selectedDate = lastDate;
+      bulkInput.value = "";
+      render();
+      showToast(`${itemsToSave.length}件を一括記録しました`);
+    }
 
     bulkAddBtn.addEventListener("click", () => {
       const fallbackDate = dateInput.value || getTodayStr();
@@ -1878,35 +2837,58 @@
         return;
       }
 
-      const baseTime = Date.now();
-      parsed.forEach((row, idx) => {
-        expenses.push({
-          id: `${baseTime}-b-${idx}-${Math.random().toString(36).slice(2, 6)}`,
-          date: row.date,
-          time: row.time || "",
-          place: row.place || "",
-          method: row.method || "",
-          category: normalizeCategory(row.category),
-          amount: row.amount,
-          desc: row.desc,
-          createdAt: baseTime + idx
-        });
-      });
+      const shouldMerge = Boolean(mergeSameAmountBulkCheck?.checked);
+      if (!shouldMerge) {
+        commitBulkItems(parsed);
+        return;
+      }
 
-      saveExpenses();
-      currentMonth = parsed[parsed.length - 1].date.slice(0, 7);
-      bulkInput.value = "";
-      render();
-      showToast(`${parsed.length}件を一括記録しました`);
+      const groups = findSameAmountDuplicateGroups(parsed);
+      if (groups.length === 0) {
+        commitBulkItems(parsed);
+        return;
+      }
+
+      openDupConfirmModal({
+        description: `貼り付けたデータ内に、同じ日付・同じ金額の重複候補（${groups.length}組）があります。確認して「統合して記録する」を押してください。`,
+        submitLabel: "統合して記録する",
+        groups,
+        onConfirm: (selectedGroupIds) => {
+          const consumedIndices = new Set();
+          const replacementsByFirstIndex = new Map();
+
+          for (const grp of groups) {
+            if (!selectedGroupIds.has(grp.groupId)) continue;
+            const firstIdx = grp.entries[0].index;
+            replacementsByFirstIndex.set(firstIdx, grp.mergedItem);
+            for (const e of grp.entries) {
+              consumedIndices.add(e.index);
+            }
+          }
+
+          const finalItems = [];
+          parsed.forEach((row, idx) => {
+            if (replacementsByFirstIndex.has(idx)) {
+              finalItems.push(replacementsByFirstIndex.get(idx));
+            } else if (!consumedIndices.has(idx)) {
+              finalItems.push(row);
+            }
+          });
+
+          commitBulkItems(finalItems);
+        }
+      });
     });
 
     prevMonthBtn.addEventListener("click", () => {
       currentMonth = shiftMonth(currentMonth, -1);
+      selectedDate = getInitialSelectedDate(currentMonth);
       render();
     });
 
     nextMonthBtn.addEventListener("click", () => {
       currentMonth = shiftMonth(currentMonth, 1);
+      selectedDate = getInitialSelectedDate(currentMonth);
       render();
     });
 
@@ -1983,6 +2965,7 @@
             }));
           saveExpenses();
         }
+        selectedDate = getInitialSelectedDate(currentMonth);
         refreshAllCategorySelects();
         renderCategoryManager();
         render();
@@ -2003,6 +2986,7 @@
       if (!window.confirm(`${targetLabel}の記録（${monthCount}件）をすべて削除しますか？`)) return;
       expenses = expenses.filter((item) => !item.date.startsWith(currentMonth));
       saveExpenses();
+      selectedDate = `${currentMonth}-01`;
       render();
       showToast(`${targetLabel}の記録${monthCount}件を削除しました`);
     });
@@ -2017,6 +3001,7 @@
       }
       expenses = [];
       saveExpenses();
+      selectedDate = `${currentMonth}-01`;
       render();
       showToast("すべての記録を消去しました");
     });
