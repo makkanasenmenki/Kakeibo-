@@ -706,7 +706,6 @@
 </head>
 <body>
   <div class="app">
-    <!-- ヘッダー（JSON保存・読込） -->
     <header>
       <h1>シンプル支出メモ</h1>
       <div class="header-actions">
@@ -716,14 +715,12 @@
       <input id="restoreFileInput" type="file" accept="application/json,.json" style="display:none;" />
     </header>
 
-    <!-- 月切り替えバー -->
     <div class="month-bar">
       <button id="prevMonth" type="button">◀ 前月</button>
       <div class="month-label" id="monthLabel">2026年12月</div>
       <button id="nextMonth" type="button">翌月 ▶</button>
     </div>
 
-    <!-- 月間合計・支払い方法別・カテゴリ別集計カード -->
     <div class="summary-card">
       <div class="summary-sub" id="summarySub">2026年12月の支払い合計</div>
       <div class="summary-total" id="monthTotal">¥0</div>
@@ -740,7 +737,6 @@
       </div>
     </div>
 
-    <!-- 手入力セクション -->
     <form class="section-card" id="manualForm">
       <div class="section-header has-body" id="manualHeader">
         <div class="section-title">手入力</div>
@@ -784,7 +780,6 @@
       </div>
     </form>
 
-    <!-- 一括入力セクション -->
     <div class="section-card">
       <div class="section-header has-body" id="bulkHeader">
         <div class="section-title">一括入力</div>
@@ -806,15 +801,14 @@
           <label for="bulkInput">レシート写真やメール履歴をGeminiで出力したデータを貼り付け</label>
           <textarea
             id="bulkInput"
-            placeholder="例:&#10;2026-11-28 22:05 | 餃子のかっちゃん 道頓堀 | 現金 | 275円 コーラ&#10;2026-11-13 10:42 | au PAY残高チャージ | au PAY(auかんたん決済) | 5125円 11月チャージ分 手数料125円 内税11円"
+            placeholder="例:&#10;2026-11-23 09:48 | ロッカー | QR決済 | 交通費 | 500円 | 荷物預かり・ロッカー利用料&#10;2026-11-22 | ヤマト運輸 | - | 交通費 | 2330円 | 宅急便運賃"
           ></textarea>
-          <div class="help-text">※先頭の「〇〇円」が支払金額として扱われ、手数料や内税などの説明内数字は別金額になりません。</div>
+          <div class="help-text">※1行1明細のパイプ区切り（日付 時間 | 場所 | 支払方法 | カテゴリ | 金額円 | 品名）に対応しています。</div>
         </div>
         <button class="btn-secondary" id="bulkAddBtn" type="button">まとめて記録する</button>
       </div>
     </div>
 
-    <!-- カテゴリ管理セクション -->
     <div class="section-card">
       <div class="section-header" id="categoryHeader">
         <div class="section-title">カテゴリ管理</div>
@@ -830,10 +824,8 @@
       </div>
     </div>
 
-    <!-- 日別・時間帯別明細一覧 -->
     <div id="listArea"></div>
 
-    <!-- Gemini渡し用テキスト出力 -->
     <div class="section-card">
       <div class="export-header">
         <div class="section-title" style="margin:0;">Gemini渡し用テキスト</div>
@@ -842,7 +834,6 @@
       <textarea class="export-textarea" id="exportText" readonly></textarea>
     </div>
 
-    <!-- データ削除・リセットセクション -->
     <div class="section-card">
       <div class="section-header" id="resetHeader">
         <div class="section-title">データ削除・リセット</div>
@@ -859,7 +850,6 @@
     </div>
   </div>
 
-  <!-- 記録編集モーダル -->
   <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
     <form class="modal-card" id="editForm">
       <h2 class="modal-title" id="editModalTitle">記録を編集</h2>
@@ -904,7 +894,6 @@
     </form>
   </div>
 
-  <!-- カテゴリ名編集モーダル -->
   <div class="modal-backdrop" id="catEditModal" role="dialog" aria-modal="true" aria-labelledby="catEditModalTitle">
     <form class="modal-card" id="catEditForm">
       <h2 class="modal-title" id="catEditModalTitle">カテゴリ名を編集</h2>
@@ -919,11 +908,9 @@
     </form>
   </div>
 
-  <!-- トースト通知 -->
   <div class="toast" id="toast">コピーしました</div>
 
   <script>
-    // PWAマニフェストの動的生成
     (function setupInlineManifest() {
       try {
         const manifestEl = document.getElementById("pwa-manifest");
@@ -957,14 +944,12 @@
       "その他"
     ];
 
-    // アプリケーション状態
     let categories = loadCategories();
     let expenses = loadExpenses();
     let currentMonth = getInitialMonth();
     let editingId = null;
     let editingCategoryOldName = null;
 
-    // DOM要素の取得
     const monthLabel = document.getElementById("monthLabel");
     const summarySub = document.getElementById("summarySub");
     const monthTotalEl = document.getElementById("monthTotal");
@@ -1032,11 +1017,9 @@
     const editCategoryNameInput = document.getElementById("editCategoryNameInput");
     const cancelCatEditBtn = document.getElementById("cancelCatEditBtn");
 
-    // 初期日付・時刻の設定
     dateInput.value = getTodayStr();
     timeInput.value = getNowTimeStr();
 
-    // セクション開閉制御
     function setupCollapse(headerEl, btnEl, bodyEl) {
       btnEl.addEventListener("click", () => {
         const isCollapsed = bodyEl.classList.toggle("collapsed");
@@ -1050,7 +1033,6 @@
     setupCollapse(categoryHeader, toggleCategoryBtn, categoryBody);
     setupCollapse(resetHeader, toggleResetBtn, resetBody);
 
-    // カテゴリ管理ロジック
     function loadCategories() {
       try {
         const raw = localStorage.getItem(CATEGORY_STORAGE_KEY);
@@ -1216,7 +1198,6 @@
       showToast(`「${catName}」を削除しました`);
     };
 
-    // 日付・時刻・金額整形ヘルパー
     function getTodayStr() {
       const now = new Date();
       const y = now.getFullYear();
@@ -1262,6 +1243,7 @@
     function normalizeTimeStr(rawTime, fallbackTime = "") {
       if (!rawTime) return fallbackTime;
       const cleaned = toHalfWidthDigits(rawTime).trim();
+      if (!cleaned || cleaned === "-") return "";
       const m = cleaned.match(/^(\d{1,2})\s*[:：時]\s*(\d{1,2})\s*分?$/);
       if (!m) return fallbackTime;
       const hh = Number(m[1]);
@@ -1270,11 +1252,10 @@
       return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
     }
 
-    // キーワードに基づく仮カテゴリ判定
     function autoCategorize(desc, place) {
       const text = `${desc || ""} ${place || ""}`;
       if (
-        /(食|飲食|ランチ|ディナー|朝ごはん|昼ごはん|晩ごはん|ごはん|ご飯|弁当|パン|お菓子|スイーツ|ボーロ|チョコ|コーラ|お茶|ドリンク|コーヒー|カフェ|喫茶|バーガー|ポテト|チキン|餃子|唐揚げ|から揚げ|ユッケ|キムチ|煮卵|牛すき|駅弁|Coke\s*ON|ZETTERIA|かっちゃん|スーパー|コンビニ|居酒屋|レストラン|食堂|寿司|スシロー|松屋|スターバックス|ファミチキ)/i.test(
+        /(食|飲食|ランチ|ディナー|朝ごはん|昼ごはん|晩ごはん|ごはん|ご飯|弁当|パン|お菓子|スイーツ|ボーロ|チョコ|コーラ|お茶|ドリンク|コーヒー|カフェ|喫茶|バーガー|ポテト|チキン|餃子|唐揚げ|から揚げ|ユッケ|キムチ|煮卵|牛すき|駅弁|フロムアクア|Coke\s*ON|ZETTERIA|かっちゃん|スーパー|コンビニ|居酒屋|レストラン|食堂|寿司|スシロー|松屋|スターバックス|ファミチキ)/i.test(
           text
         ) &&
         categories.includes("食費")
@@ -1282,7 +1263,7 @@
         return "食費";
       }
       if (
-        /(日用品|洗剤|ティッシュ|トイレットペーパー|シャンプー|リンス|石鹸|ボディソープ|歯ブラシ|歯磨き|タオル|掃除|ゴミ袋|100均|ダイソー|セリア|キャンドゥ|ドラッグストア|マツモトキヨシ|ウエルシア|スギ薬局|雑貨|消耗品|電池)/i.test(
+        /(日用品|洗剤|ティッシュ|トイレットペーパー|シャンプー|リンス|石鹸|ボディソープ|歯ブラシ|歯磨き|タオル|掃除|ゴミ袋|100均|ダイソー|セリア|キャンドゥ|ドラッグストア|マツモトキヨシ|ウエルシア|スギ薬局|雑貨|消耗品|電池|ショッパー|紙袋|レジ袋)/i.test(
           text
         ) &&
         categories.includes("日用品")
@@ -1298,7 +1279,7 @@
         return "交際費";
       }
       if (
-        /(交通|電車|鉄道|JR|新幹線|地下鉄|メトロ|バス|タクシー|運賃|定期|IC|Suica|PASMO|ICOCA|駐車場|パーキング|高速|ガソリン|給油|荷物預かり|ロッカー|取出し券)/i.test(
+        /(交通|電車|鉄道|JR|新幹線|地下鉄|メトロ|バス|タクシー|運賃|宅急便|定期|IC|Suica|PASMO|ICOCA|駐車場|パーキング|高速|ガソリン|給油|荷物預かり|ロッカー|取出し券)/i.test(
           text
         ) &&
         categories.includes("交通費")
@@ -1306,7 +1287,7 @@
         return "交通費";
       }
       if (
-        /(趣味|娯楽|映画|チケット|鑑賞|ゲーム|漫画|マンガ|書籍|本|雑誌|アニメ|ライブ|コンサート|カラオケ|ボウリング|遊園地|水族館|美術館|博物館|プラモデル|ニッパー|フィギュア|ぬいぐるみ|パンフレット|展|推し活|サブスク|Netflix|Spotify|YouTube)/i.test(
+        /(趣味|娯楽|映画|チケット|鑑賞|ゲーム|漫画|マンガ|書籍|本|雑誌|アニメ|ライブ|コンサート|カラオケ|ボウリング|遊園地|水族館|美術館|博物館|プラモデル|ニッパー|フィギュア|ぬいぐるみ|パンフレット|展|推し活|サブスク|Netflix|Spotify|YouTube|Blokees)/i.test(
           text
         ) &&
         categories.includes("趣味・娯楽")
@@ -1340,7 +1321,6 @@
       return getFallbackCategory();
     }
 
-    // 手入力行の追加・削除・合計計算
     function addEntryRow(amountVal = "", catVal = getDefaultRowCategory(), descVal = "") {
       const row = document.createElement("div");
       row.className = "entry-row";
@@ -1390,7 +1370,6 @@
       liveTotalEl.textContent = formatYen(sum);
     }
 
-    // 一括入力パース処理
     function normalizeDateStr(rawDate, fallbackDate) {
       if (!rawDate) return fallbackDate;
       const cleaned = toHalfWidthDigits(rawDate).trim();
@@ -1406,39 +1385,21 @@
       return fallbackDate;
     }
 
-    function parseMultiItems(rawText) {
-      const strippedParenAmt = toHalfWidthDigits(rawText || "")
-        .replace(/[（(]\s*[0-9]{1,3}(?:,[0-9]{3})*\s*円?\s*[）)]\s*$/g, "")
-        .trim();
-      if (!strippedParenAmt) return [];
-
-      const regex = /([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*円?/g;
-      const matches = [];
-      let match;
-      while ((match = regex.exec(strippedParenAmt)) !== null) {
-        const amount = Number(match[1].replaceAll(",", ""));
-        if (Number.isFinite(amount) && amount > 0) {
-          matches.push({ amount, start: match.index, end: regex.lastIndex });
-        }
-      }
-      if (matches.length === 0) return [];
-
-      return matches.map((m, idx) => {
-        const nextStart = idx + 1 < matches.length ? matches[idx + 1].start : strippedParenAmt.length;
-        const rawLabel = strippedParenAmt
-          .slice(m.end, nextStart)
-          .replace(/^[\s,、・/／|｜:：\-ー]+|[\s,、・/／|｜:：\-ー]+$/g, "")
-          .trim();
-        return { amount: m.amount, desc: rawLabel || "支出" };
-      });
+    function parseAmountValue(rawAmt) {
+      const cleaned = toHalfWidthDigits(String(rawAmt || "")).trim();
+      const m = cleaned.match(/([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)/);
+      if (!m) return 0;
+      const val = Number(m[1].replaceAll(",", ""));
+      return Number.isFinite(val) && val > 0 ? val : 0;
     }
 
-    function looksLikePaymentMethod(str) {
-      return /(現金|クレジット|カード|au\s*PAY|PayPay|d払い|楽天ペイ|メルペイ|QUICPay|iD|Suica|PASMO|交通系IC|IC|QR|バーコード|コード決済|電子決済|電子マネー|振込|口座)/i.test(
-        str
-      );
+    function cleanDashOrEmpty(val, fallback = "") {
+      const s = String(val ?? "").trim();
+      if (!s || s === "-" || s === "—" || s === "－") return fallback;
+      return s;
     }
 
+    // 1行1明細の6列パイプ区切り形式を優先しつつ、従来形式にも対応するパーサー
     function parseBulkText(text, fallbackDate, fallbackTime, fallbackPlace, fallbackMethod) {
       const normalizedAll = toHalfWidthDigits(text || "").replace(/\r\n?/g, "\n");
       const lines = normalizedAll
@@ -1450,205 +1411,129 @@
             !l.startsWith("【") &&
             !l.startsWith("合計") &&
             !l.startsWith("===") &&
-            !/^[-=]+$/.test(l) &&
-            !/(注文番号|決済情報番号|ご請求先|受付番号|取引ID)\s*[:：]/.test(l)
+            !/^[-=]+$/.test(l)
         );
 
       const results = [];
-      let activeDate = fallbackDate;
-      let activeTime = fallbackTime;
-      let activePlace = fallbackPlace || "";
-      let activeMethod = fallbackMethod || "";
-
-      const thankMatch = normalizedAll.match(/をご利用いただき(?:ます)?[。．]/);
-      if (thankMatch) {
-        const beforeThank = normalizedAll.slice(0, thankMatch.index);
-        const methodMatch = beforeThank.match(
-          /(?:この度は|いつも)([^\s、。のを]+(?:（[^）]+）|\([^)]+\))?)/
-        );
-        if (methodMatch && methodMatch[1]) {
-          activeMethod = methodMatch[1].trim();
-        }
-      }
-
-      let currentRecord = null;
-
-      function flushRecord() {
-        if (currentRecord && currentRecord.amount > 0) {
-          const finalPlace = currentRecord.place || "";
-          const finalDesc = currentRecord.desc || "支出";
-          const finalCat = currentRecord.category || autoCategorize(finalDesc, finalPlace);
-          results.push({
-            date: currentRecord.date || fallbackDate,
-            time: currentRecord.time || "",
-            place: finalPlace,
-            method: currentRecord.method || activeMethod || "",
-            category: finalCat,
-            amount: currentRecord.amount,
-            desc: finalDesc
-          });
-        }
-        currentRecord = null;
-      }
 
       for (const line of lines) {
-        const kvMatch = line.match(
-          /^(ご利用日(?:時)?|サービス名|加盟店名|店舗名|場所|摘要|内容|品目|ご利用金額|お支払い金額|金額|カテゴリ)\s*[:：]\s*(.+)$/
-        );
-        if (kvMatch) {
-          const key = kvMatch[1];
-          const val = kvMatch[2].trim();
+        if (line.includes("|") || line.includes("｜")) {
+          const rawParts = line.split(/[|｜]/).map((s) => s.trim());
 
-          if (!currentRecord) {
-            currentRecord = {
-              date: activeDate,
-              time: activeTime,
-              place: activePlace,
-              method: activeMethod,
-              category: "",
-              amount: 0,
-              desc: ""
-            };
-          }
-
-          if (key.startsWith("ご利用日")) {
-            const dtMatch = val.match(
-              /(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}[-/.月]\d{1,2}日?)(?:\s*\([^)]*\))?\s*(\d{1,2}\s*[:：時]\s*\d{1,2}\s*分?)?/
+          // 形式: YYYY-MM-DD HH:MM | 場所 | 支払方法 | カテゴリ | 金額円 | 品名
+          if (rawParts.length >= 6) {
+            const dtPart = rawParts[0];
+            const dtMatch = dtPart.match(
+              /^(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}[-/.月]\d{1,2}日?)(?:\s+(\d{1,2}\s*[:：時]\s*\d{1,2}\s*分?))?$/
             );
             if (dtMatch) {
-              currentRecord.date = normalizeDateStr(dtMatch[1], fallbackDate);
-              activeDate = currentRecord.date;
-              currentRecord.time = dtMatch[2] ? normalizeTimeStr(dtMatch[2], "") : "";
-              activeTime = currentRecord.time;
-            }
-          } else if (key === "加盟店名") {
-            currentRecord.place = val;
-            activePlace = val;
-          } else if ((key === "サービス名" || key === "店舗名" || key === "場所") && !currentRecord.place) {
-            currentRecord.place = val;
-            activePlace = val;
-          } else if (key === "摘要" || key === "内容" || key === "品目") {
-            currentRecord.desc = val;
-          } else if (key === "カテゴリ") {
-            currentRecord.category = normalizeCategory(val);
-          } else if (key.includes("金額") && !currentRecord.amount) {
-            const amtMatch = val.match(/([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*円?/);
-            if (amtMatch) {
-              currentRecord.amount = Number(amtMatch[1].replaceAll(",", ""));
+              const date = normalizeDateStr(dtMatch[1], fallbackDate);
+              const time = dtMatch[2] ? normalizeTimeStr(dtMatch[2], "") : "";
+              const place = cleanDashOrEmpty(rawParts[1], fallbackPlace);
+              const method = cleanDashOrEmpty(rawParts[2], fallbackMethod);
+              const rawCat = cleanDashOrEmpty(rawParts[3], "");
+              const amount = parseAmountValue(rawParts[4]);
+              const desc = cleanDashOrEmpty(rawParts.slice(5).join(" | "), "支出");
+
+              if (amount > 0) {
+                const category = rawCat && categories.includes(rawCat)
+                  ? rawCat
+                  : autoCategorize(desc, place);
+                results.push({
+                  date,
+                  time,
+                  place,
+                  method,
+                  category,
+                  amount,
+                  desc
+                });
+                continue;
+              }
             }
           }
-          continue;
+
+          // 5列形式: YYYY-MM-DD HH:MM | 支払方法 | カテゴリ | 金額円 | 品名
+          if (rawParts.length === 5) {
+            const dtPart = rawParts[0];
+            const dtMatch = dtPart.match(
+              /^(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}[-/.月]\d{1,2}日?)(?:\s+(\d{1,2}\s*[:：時]\s*\d{1,2}\s*分?))?$/
+            );
+            if (dtMatch) {
+              const date = normalizeDateStr(dtMatch[1], fallbackDate);
+              const time = dtMatch[2] ? normalizeTimeStr(dtMatch[2], "") : "";
+              const place = fallbackPlace;
+              const method = cleanDashOrEmpty(rawParts[1], fallbackMethod);
+              const rawCat = cleanDashOrEmpty(rawParts[2], "");
+              const amount = parseAmountValue(rawParts[3]);
+              const desc = cleanDashOrEmpty(rawParts[4], "支出");
+
+              if (amount > 0) {
+                const category = rawCat && categories.includes(rawCat)
+                  ? rawCat
+                  : autoCategorize(desc, place);
+                results.push({
+                  date,
+                  time,
+                  place,
+                  method,
+                  category,
+                  amount,
+                  desc
+                });
+                continue;
+              }
+            }
+          }
         }
 
-        flushRecord();
-
-        let targetDate = activeDate;
-        let targetTime = activeTime;
-        let targetPlace = activePlace;
-        let targetMethod = activeMethod;
-        let explicitCategory = "";
+        // フォールバック: 簡易行パース（日付 時間 金額円 品名 など）
+        let date = fallbackDate;
+        let time = fallbackTime;
         let rest = line;
 
         const dateMatch = rest.match(
-          /^(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}[-/.月]\d{1,2}日?)[\s　|｜,、:：-]*(.*)$/
+          /^(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}[-/.月]\d{1,2}日?)[\s |｜,、:：-]*(.*)$/
         );
         if (dateMatch) {
-          targetDate = normalizeDateStr(dateMatch[1], fallbackDate);
-          activeDate = targetDate;
-          activeTime = "";
-          activePlace = fallbackPlace || "";
-          activeMethod = fallbackMethod || "";
-          targetTime = "";
-          targetPlace = activePlace;
-          targetMethod = activeMethod;
+          date = normalizeDateStr(dateMatch[1], fallbackDate);
+          time = "";
           rest = dateMatch[2].trim();
         }
 
         const timeMatch = rest.match(
-          /^(\d{1,2}\s*[:：時]\s*\d{1,2}\s*分?)(?::\d{1,2})?[\s　|｜,、:：-]*(.*)$/
+          /^(\d{1,2}\s*[:：時]\s*\d{1,2}\s*分?)(?::\d{1,2})?[\s |｜,、:：-]*(.*)$/
         );
         if (timeMatch) {
-          targetTime = normalizeTimeStr(timeMatch[1], targetTime);
-          activeTime = targetTime;
+          time = normalizeTimeStr(timeMatch[1], "");
           rest = timeMatch[2].trim();
         }
 
-        const pipeParts = rest.split(/[|｜]/).map((s) => s.trim()).filter(Boolean);
-        if (pipeParts.length >= 2) {
-          const nonItemParts = [];
-          let itemPartIndex = pipeParts.length - 1;
-
-          for (let i = 0; i < pipeParts.length; i++) {
-            const hasAmount = /([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*円?/.test(pipeParts[i]);
-            if (hasAmount && i === pipeParts.length - 1) {
-              itemPartIndex = i;
-              break;
-            }
-            nonItemParts.push(pipeParts[i]);
-          }
-
-          for (const meta of nonItemParts) {
-            if (!meta || meta === "-") continue;
-            if (categories.includes(meta)) {
-              explicitCategory = meta;
-            } else if (looksLikePaymentMethod(meta)) {
-              targetMethod = meta;
-              activeMethod = meta;
-            } else {
-              targetPlace = meta;
-              activePlace = meta;
-            }
-          }
-
-          const afterItemParts = pipeParts.slice(itemPartIndex + 1);
-          for (const tail of afterItemParts) {
-            if (categories.includes(tail)) {
-              explicitCategory = tail;
-            }
-          }
-
-          rest = pipeParts[itemPartIndex];
-        }
-
-        const singleAmtMatch = rest.match(
-          /^([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*円\s*(.*)$/
-        );
-        if (singleAmtMatch) {
-          const amount = Number(singleAmtMatch[1].replaceAll(",", ""));
-          const desc = (singleAmtMatch[2] || "").trim() || "支出";
-          if (Number.isFinite(amount) && amount > 0) {
+        const amtMatch = rest.match(/([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*円/);
+        if (amtMatch) {
+          const amount = Number(amtMatch[1].replaceAll(",", ""));
+          const desc =
+            rest
+              .slice(amtMatch.index + amtMatch[0].length)
+              .replace(/^[|｜\s]+/, "")
+              .trim() || "支出";
+          if (amount > 0) {
             results.push({
-              date: targetDate,
-              time: targetTime,
-              place: targetPlace,
-              method: targetMethod,
-              category: explicitCategory || autoCategorize(desc, targetPlace),
+              date,
+              time,
+              place: fallbackPlace,
+              method: fallbackMethod,
+              category: autoCategorize(desc, fallbackPlace),
               amount,
               desc
             });
           }
-          continue;
-        }
-
-        const parsedItems = parseMultiItems(rest);
-        for (const item of parsedItems) {
-          results.push({
-            date: targetDate,
-            time: targetTime,
-            place: targetPlace,
-            method: targetMethod,
-            category: explicitCategory || autoCategorize(item.desc, targetPlace),
-            amount: item.amount,
-            desc: item.desc
-          });
         }
       }
 
-      flushRecord();
       return results;
     }
 
-    // 支出データの永続化
     function loadExpenses() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1685,7 +1570,6 @@
       resetAllBtn.textContent = `すべての記録を完全に消去（全${expenses.length}件）`;
     }
 
-    // 集計内訳描画
     function renderBreakdown(monthly) {
       const methodMap = new Map();
       const catMap = new Map();
@@ -1732,7 +1616,6 @@
       }
     }
 
-    // 画面全体の描画
     function render() {
       monthLabel.textContent = formatMonthJp(currentMonth);
       summarySub.textContent = `${formatMonthJp(currentMonth)}の支払い合計`;
@@ -1863,7 +1746,6 @@
         .replaceAll("'", "\\'");
     }
 
-    // 記録編集モーダル操作
     window.openEditModal = function (id) {
       const target = expenses.find((item) => item.id === id);
       if (!target) return;
@@ -1930,7 +1812,6 @@
       if (lastAmount) lastAmount.focus();
     });
 
-    // 手入力登録
     manualForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const date = dateInput.value || getTodayStr();
@@ -1980,7 +1861,6 @@
       showToast(`${validItems.length}件を記録しました`);
     });
 
-    // 一括記録登録
     bulkAddBtn.addEventListener("click", () => {
       const fallbackDate = dateInput.value || getTodayStr();
       const fallbackTime = normalizeTimeStr(timeInput.value, "");
@@ -2020,7 +1900,6 @@
       showToast(`${parsed.length}件を一括記録しました`);
     });
 
-    // 月切り替え
     prevMonthBtn.addEventListener("click", () => {
       currentMonth = shiftMonth(currentMonth, -1);
       render();
@@ -2031,7 +1910,6 @@
       render();
     });
 
-    // Gemini渡し用テキストのコピー
     copyBtn.addEventListener("click", async () => {
       if (!exportText.value) return;
       try {
@@ -2049,7 +1927,6 @@
       }
     });
 
-    // JSONバックアップと復元
     backupBtn.addEventListener("click", () => {
       try {
         const payload = {
@@ -2116,7 +1993,6 @@
       }
     });
 
-    // 月別・全記録削除
     resetMonthBtn.addEventListener("click", () => {
       const targetLabel = formatMonthJp(currentMonth);
       const monthCount = expenses.filter((item) => item.date.startsWith(currentMonth)).length;
@@ -2145,7 +2021,6 @@
       showToast("すべての記録を消去しました");
     });
 
-    // 初期描画の実行
     refreshAllCategorySelects();
     renderCategoryManager();
     resetEntryRows();
